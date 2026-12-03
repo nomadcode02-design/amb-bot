@@ -1086,7 +1086,7 @@ app.post('/webhook', async (req, res) => {
         const yaDicho = ['50', 'gratis'].includes(turnoConHito.hitoFidelidad) && /Este turno/.test(respuesta);
         if (!yaDicho) {
           const nota = textoHitoFidelidad(turnoConHito.hitoFidelidad);
-          respuesta = `${respuesta}\n\n${nota}`;
+          respuesta = `${nota}\n\n${respuesta}`;
         }
         marcarHitoAvisado(turnoConHito.id);
       }
