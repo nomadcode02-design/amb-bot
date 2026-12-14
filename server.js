@@ -1072,7 +1072,7 @@ app.post('/webhook', async (req, res) => {
     if (turno && !turno.confirmacionEnviada && turno.consentimientoWhatsapp?.aceptado === true) {
       respuesta = construirMensajeConfirmacion(turno);
       const avisoAnticipado = textoAvisoAnticipado(numeroCliente);
-      if (avisoAnticipado) respuesta = `${respuesta}\n\n${avisoAnticipado}`;
+      if (avisoAnticipado) respuesta = `${avisoAnticipado}\n\n${respuesta}`;
     }
 
     // Los hitos de fidelidad solo se comunican dentro de una confirmación
