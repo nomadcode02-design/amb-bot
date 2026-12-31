@@ -20,14 +20,10 @@ const BARBEROS = [
   { id: "ale", nombre: "Ale" },
 ];
 
-// Horario de atención:
-// Lunes a Jueves: 09:00 a 13:00 y 17:00 a 21:00 (turno partido, mediodía cerrado)
-// Viernes y Sábado: 09:00 a 21:00 corrido
-// Domingo: cerrado
-//
-// Cada día de la semana (0=domingo ... 6=sábado) tiene una lista de franjas.
-// Un día cerrado es una lista vacía []. Si algún día tiene una sola franja
-// corrida (como viernes/sábado), va con un solo objeto en la lista.
+// Horario habitual:
+// Lunes a Jueves: 09:00 a 13:00 y 17:00 a 21:00 (turno partido).
+// Viernes y Sábado: 09:00 a 21:00 corrido.
+// Domingo: cerrado.
 const HORARIOS_POR_DIA = {
   0: [], // domingo - cerrado
   1: [{ apertura: "09:00", cierre: "13:00" }, { apertura: "17:00", cierre: "21:00" }], // lunes
@@ -38,12 +34,12 @@ const HORARIOS_POR_DIA = {
   6: [{ apertura: "09:00", cierre: "21:00" }], // sábado
 };
 
-
-// Excepción navideña 2026: solo el 23 y 24/12 se atiende de corrido.
-// Turnos cada 30 minutos desde las 09:00 hasta las 20:30.
+// Excepciones puntuales: 01/01/2027 horario corrido de 09:00 a 20:00.
+// Los demás días conservan el horario habitual.
 const HORARIOS_ESPECIALES_POR_FECHA = {
   "2026-12-23": [{ apertura: "09:00", cierre: "20:30" }],
   "2026-12-24": [{ apertura: "09:00", cierre: "20:30" }],
+  "2027-01-01": [{ apertura: "09:00", cierre: "20:00" }],
 };
 
 // URL del backend del bot (se completa cuando esté desplegado)
@@ -51,8 +47,8 @@ const API_URL = "https://amb-bot-production.up.railway.app/api/reservar";
 
 // Este archivo lo cargan DOS lugares distintos:
 // 1) El formulario web, con <script src="data.js">, donde SERVICIOS y
-//    BARBEROS tienen que quedar como variables globales (arrays) para que
-//    el "forEach" del formulario funcione.
+//    BARBEROS tienen que quedar como variables globales (arrays) para que el
+//    "forEach" del formulario funcione.
 // 2) server.js, con require('./data'), donde hace falta un module.exports.
 // El "if" de abajo solo se ejecuta en Node (en el navegador "module" no
 // existe y esta parte se saltea sola, sin romper nada).
