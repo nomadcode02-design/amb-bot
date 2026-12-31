@@ -38,6 +38,7 @@ const HORARIOS_POR_DIA = {
 // Los demás días conservan el horario habitual.
 const HORARIOS_ESPECIALES_POR_FECHA = {
   "2026-12-23": [{ apertura: "09:00", cierre: "20:30" }],
+  "2026-12-31": [{ apertura: "09:00", cierre: "20:00" }],
   "2026-12-24": [{ apertura: "09:00", cierre: "20:30" }],
   "2027-01-01": [{ apertura: "09:00", cierre: "20:00" }],
 };
