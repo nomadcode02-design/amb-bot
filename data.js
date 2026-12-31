@@ -40,7 +40,7 @@ const HORARIOS_ESPECIALES_POR_FECHA = {
   "2026-12-23": [{ apertura: "09:00", cierre: "20:30" }],
   "2026-12-31": [{ apertura: "09:00", cierre: "20:00" }],
   "2026-12-24": [{ apertura: "09:00", cierre: "20:30" }],
-  "2027-01-01": [{ apertura: "09:00", cierre: "20:00" }],
+  "2027-01-01": [{ apertura: "09:00", cierre: "22:00" }],
 };
 
 // URL del backend del bot (se completa cuando esté desplegado)
